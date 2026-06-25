@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResumeForge — Preview</title>
+
+<script>
+  if (localStorage.getItem('theme') !== 'light') {
+    localStorage.setItem('theme', 'dark');
+    document.documentElement.classList.add('dark');
+  }
+</script>
+
+  <style>
+    /* ── CSS Variables ────────────────────────────────────── */
+    :root {
+      --bg:           #ffffff;
+      --bg-section:   #f4f4f4;
+      --text:         #111111;
+      --text-muted:   #555555;
+      --border:       #dddddd;
+      --accent:       #2d6a4f;
+      --accent-hover: #1b4332;
+      --card-bg:      #ffffff;
+      --nav-bg:       #ffffff;
+      --footer-bg:    rgb(233, 226, 218);
+      --resume-bg:    #ffffff;
+      --resume-shadow:0 2px 24px rgba(0,0,0,0.08);   
+      --button-color: black;
+      --text2: white;
+      --button-hero: burlywood;
+      --button-hero-text: black;
+      --button-color-2: white;
+      --button-bg: white;
+      --button-color3: white;
+    }
+
+    html.dark {
+      --bg:           #111111;
+      --bg-section:   #1a1a1a;
+      --text:         #f0f0f0;
+      --text-muted:   #aaaaaa;
+      --border:       #2e2e2e;
+      --accent:       #52b788;
+      --accent-hover: #74c69d;
+      --card-bg:      #1a1a1a;
+      --nav-bg:       #111111;
+      --footer-bg:    black;
+      --resume-bg:    #1a1a1a;
+      --resume-shadow:0 2px 24px rgba(0,0,0,0.4);
+      --text-hover-light: white;
+      --button-color: white;
+      --text2: black;
+      --button-hero: rgb(35, 30, 30);
+      --button-hero-text: white;
+      --button-color-2: white;
+      --button-bg: black;
+      --button-color3: black;
+    }
+
+    /* ── Reset & Base ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lucida Sans', 'Lucida Grande', Arial, Helvetica, sans-serif;
+      background-color: var(--bg-section);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s, color 0.25s;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pura{
+      animation: body-animate 1s ease-in-out;
+    }
+    
+    @keyframes body-animate {
+      from{
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Navbar ───────────────────────────────────────────── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--footer-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5% 5%;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-left: -70px;
+    }
+
+    .nav-logo {
+      font-family: Garamond, Georgia, serif;
+      font-size: 2.00rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      margin-left: 20px;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var( --text-muted);
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      margin-left: 20px;
+    }
+
+    .nav-links a:hover
+      {
+        color: var(--text);
+        border-bottom-color: var(--accent);
+      }
+
+    .nav-links a.active{
+      color: var(--text-muted);
+      margin-left: -51px;
+    }
+
+    a.active:hover {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      cursor: pointer;
+      background-color: var(--button-bg);
+      border: 2px solid var(--text-hover-light);
+      border-radius: 4px;
+      padding: 6px 14px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-family: inherit;
+      transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--button-color);
+      color: var(--text2);
+      border-color: var(--text-muted);
+    }
+
+    /* ── Page Wrapper ─────────────────────────────────────── */
+    .preview-page {
+      flex: 1;
+      padding: 48px 5% 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Action Bar ───────────────────────────────────────── */
+    .action-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+      width: 100%;
+      max-width: 780px;
+      align-items: center;
+    }
+
+    .action-bar-left {
+      display: flex;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .template-indicator {
+      font-size: 0.78rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      align-self: center;
+    }
+
+    .btn-action {
+      padding: 10px 22px;
+      font-size: 1.0rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: inherit;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: none;
+      color: var(--text);
+      transition: 0.5s ease-in-out;
+    }
+    .btn-action:hover {
+      background-color: var(--bg-section);
+      border-color: var(--text-muted);
+      transform: translateY(0px);
+    }
+    .btn-action:active { transform: translateY(0); }
+
+    .btn-action.accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: bolder;
+    }
+    .btn-action.accent:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--button-color3);
+    }
+
+    /* ── No Data State ────────────────────────────────────── */
+    .no-data {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 60px 40px;
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+    }
+    .no-data h2 {
+      font-family: Garamond, Georgia, serif;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .no-data p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    /* ════════════════════════════════════════════════════════
+       RESUME CARD
+    ════════════════════════════════════════════════════════ */
+    .resume-card {
+      background: var(--resume-bg);
+      box-shadow: var(--resume-shadow);
+      width: 100%;
+      max-width: 780px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── Shared section label style ───────────────────────── */
+    .r-section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .r-section {
+      margin-bottom: 22px;
+    }
+    .r-section:last-child { margin-bottom: 0; }
+
+    /* ════════════════════════════════════════════════════════
+       TEMPLATE 1 — Single Column (Default)
+    ════════════════════════════════════════════════════════ */
+    .resume-card.template-1 {
+      padding: 52px 56px;
+    }
+
+    /* Header */
+    .resume-card.template-1 .r-header {
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 2px solid var(--text);
+    }
+
+    .resume-card.template-1 .r-name {
+      font-family: Garamond, Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .resume-card.template-1 .r-contact {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+    }
+
+    .resume-card.template-1 .r-contact .r-contact-item + .r-contact-item::before {
+      content: ' · ';
+      margin: 0 6px;
+      color: var(--border);
+    }
+
+    /* Body */
+    .resume-card.template-1 .r-body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Skills */
+    .resume-card.template-1 .r-skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .resume-card.template-1 .r-skill-tag {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Text content */
+    .r-item-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .r-item-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .r-item-desc {
+      font-size: 0.86rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ════════════════════════════════════════════════════════
+       TEMPLATE 2 — Sidebar Layout
+    ════════════════════════════════════════════════════════ */
+    .resume-card.template-2 {
+      padding: 0;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: auto 1fr;
+      min-height: 560px;
+    }
+
+    /* Full-width name bar across top */
+    .resume-card.template-2 .r-header {
+      grid-column: 1 / -1;
+      padding: 36px 40px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .resume-card.template-2 .r-name {
+      font-family: Garamond, Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .resume-card.template-2 .r-contact {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+    }
+
+    .resume-card.template-2 .r-contact .r-contact-item + .r-contact-item::before {
+      content: ' · ';
+      margin: 0 6px;
+      color: var(--border);
+    }
+
+    /* Sidebar */
+    .resume-card.template-2 .r-sidebar {
+      grid-column: 1;
+      grid-row: 2;
+      padding: 32px 24px;
+      border-right: 1px solid var(--border);
+      background: var(--bg-section);
+    }
+
+    /* Main content */
+    .resume-card.template-2 .r-main {
+      grid-column: 2;
+      grid-row: 2;
+      padding: 32px 36px;
+    }
+
+    /* Sidebar skills */
+    .resume-card.template-2 .r-skills-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .resume-card.template-2 .r-skill-tag {
+      font-size: 0.8rem;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Hide/show elements per template */
+    .t1-only { display: block; }
+    .t2-only { display: none; }
+
+    .resume-card.template-2 .t1-only { display: none; }
+    .resume-card.template-2 .t2-only { display: block; }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    footer {
+      background: var(--footer-bg);
+      border-top: 1px solid var(--border);
+      padding: 40px 5% 32px;
+      flex-shrink: 0;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: Garamond, Georgia, serif;
+      font-size: 2.5rem;
+      color: var(--text);
+    }
+    .footer-logo span { 
+      color: var(--accent); 
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 1.3rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: 0.5s ease-in-out;
+    }
+    .footer-links a:hover { 
+      color: var(--text); 
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--border);
+      letter-spacing: 0.05em;
+    }
+
+    .makeitbigger {
+      font-size: 2.3rem;
+    }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 720px) {
+      .resume-card.template-1 { padding: 36px 28px; }
+
+      .resume-card.template-2 {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+      }
+      .resume-card.template-2 .r-header  { grid-column: 1; }
+      .resume-card.template-2 .r-sidebar {
+        grid-column: 1; grid-row: 2;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .resume-card.template-2 .r-main { grid-column: 1; grid-row: 3; }
+      .resume-card.template-2 .r-skills-wrap { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+      .resume-card.template-2 .r-skill-tag { border: 1px solid var(--border); padding: 3px 10px; }
+    }
+
+    @media (max-width: 520px) {
+      .nav-links { display: none; }
+      .action-bar { flex-direction: column; align-items: flex-start; }
+      .footer-links { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-logo">Resume<span>Forge</span></div>
+    <ul class="nav-links">
+      <li><a href="1-index.html" class="active">Home</a></li>
+      <li><a href="2-builder.html">Builder</a></li>
+      <li><a href="3-preview.html">Preview</a></li>
+      <li><a href="4-templates.html">Templates</a></li>
+    </ul>
+    <div>
+      <button class="theme-toggle" id="themeToggle">Dark</button>
+    </div>
+  </nav>
+
+  <!-- ── Preview Page ───────────────────────────────────── -->
+  <div class="pura">
+  <main class="preview-page" id="previewPage">
+
+    <!-- Action Bar -->
+    <div class="action-bar" id="actionBar" style="display:none;">
+      <div class="action-bar-left">
+        <button class="btn-action accent" onclick="window.location.href='2-builder.html'">← Edit Resume</button>
+        <button class="btn-action" id="switchTemplateBtn">Switch Template</button>
+      </div>
+      <span class="template-indicator" id="templateIndicator">Template 1</span>
+    </div>
+
+    <!-- Resume Card (populated by JS) -->
+    <div class="resume-card template-1" id="resumeCard" style="display:none;">
+
+      <!-- ── Header (shared by both templates) ───────────── -->
+      <div class="r-header">
+        <div class="r-name" id="r-name"></div>
+        <div class="r-contact" id="r-contact"></div>
+      </div>
+
+      <!-- ══ TEMPLATE 1 BODY ══════════════════════════════ -->
+      <div class="r-body t1-only">
+
+        <div class="r-section" id="t1-edu-wrap">
+          <div class="r-section-label">Education</div>
+          <div id="t1-edu"></div>
+        </div>
+
+        <div class="r-section" id="t1-skills-wrap">
+          <div class="r-section-label">Skills</div>
+          <div class="r-skills-wrap" id="t1-skills"></div>
+        </div>
+
+        <div class="r-section" id="t1-proj-wrap">
+          <div class="r-section-label">Projects</div>
+          <div id="t1-proj"></div>
+        </div>
+
+        <div class="r-section" id="t1-exp-wrap">
+          <div class="r-section-label">Experience</div>
+          <div id="t1-exp"></div>
+        </div>
+
+      </div><!-- /t1-only -->
+
+      <!-- ══ TEMPLATE 2 SIDEBAR + MAIN ════════════════════ -->
+
+      <!-- Sidebar -->
+      <div class="r-sidebar t2-only">
+
+        <div class="r-section" id="t2-skills-wrap">
+          <div class="r-section-label">Skills</div>
+          <div class="r-skills-wrap" id="t2-skills"></div>
+        </div>
+
+      </div>
+
+      <!-- Main -->
+      <div class="r-main t2-only">
+
+        <div class="r-section" id="t2-edu-wrap">
+          <div class="r-section-label">Education</div>
+          <div id="t2-edu"></div>
+        </div>
+
+        <div class="r-section" id="t2-proj-wrap">
+          <div class="r-section-label">Projects</div>
+          <div id="t2-proj"></div>
+        </div>
+
+        <div class="r-section" id="t2-exp-wrap">
+          <div class="r-section-label">Experience</div>
+          <div id="t2-exp"></div>
+        </div>
+
+      </div><!-- /r-main -->
+
+    </div><!-- /resume-card -->
+
+    <!-- No Data State -->
+    <div class="no-data" id="noDataMsg" style="display:none;">
+      <h2 class="makeitbigger" style="font-size: 2.0rem; padding-bottom: 40px; margin-top: -30px;">No Resume Data Found</h2>
+      <p style="font-size: large; padding-bottom: 20px;">It looks like you haven't filled in your resume yet. Head over to the Builder to get started.</p>
+      <button class="btn-action accent" onclick="window.location.href='2-builder.html'">Go to Builder →</button>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Resume<span>Forge</span></div>
+      <ul class="footer-links">
+        <li><a href="1-index.html">Home</a></li>
+        <li><a href="2-builder.html">Builder</a></li>
+        <li><a href="3-preview.html">Preview</a></li>
+        <li><a href="4-templates.html">Templates</a></li>
+      </ul>
+      <p class="footer-copy">&copy; 2026 ResumeForge — All rights reserved</p>
+    </div>
+  </footer>
+</div>
+
+  <script>
+    /* ── Theme Toggle ─────────────────────────────────── */
+    const toggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+      toggle.textContent = 'Light';
+    }
+    toggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      toggle.textContent = isDark ? 'Light' : 'Dark';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    /* ── Load Resume Data ─────────────────────────────── */
+    const raw = localStorage.getItem('resumeData');
+    const resumeCard  = document.getElementById('resumeCard');
+    const actionBar   = document.getElementById('actionBar');
+    const noDataMsg   = document.getElementById('noDataMsg');
+
+    if (!raw) {
+      noDataMsg.style.display = 'block';
+    } else {
+      const d = JSON.parse(raw);
+
+      /* ── Header ──────────────────────────────────────── */
+      document.getElementById('r-name').textContent = d.fullName || 'Your Name';
+
+      const contactParts = [];
+      if (d.email)    contactParts.push(d.email);
+      if (d.phone)    contactParts.push(d.phone);
+      if (d.location) contactParts.push(d.location);
+
+      const contactEl = document.getElementById('r-contact');
+      contactParts.forEach(part => {
+        const span = document.createElement('span');
+        span.className = 'r-contact-item';
+        span.textContent = part;
+        contactEl.appendChild(span);
+      });
+
+      /* ── Helper: build education HTML ────────────────── */
+      function buildEdu() {
+        if (!d.degree && !d.institution && !d.gradYear) return '<span style="color:var(--text-muted)">—</span>';
+        const sub = [d.institution, d.gradYear].filter(Boolean).join(' · ');
+        return `<div class="r-item-title">${d.degree || ''}</div>
+                ${sub ? `<div class="r-item-sub">${sub}</div>` : ''}`;
+      }
+
+      /* ── Helper: build skills HTML ────────────────────── */
+      function buildSkillsT1() {
+        if (!d.skills || !d.skills.length) return '<span style="color:var(--text-muted)">—</span>';
+        return d.skills.map(s => `<span class="r-skill-tag">${s}</span>`).join('');
+      }
+
+      function buildSkillsT2() {
+        if (!d.skills || !d.skills.length) return '<span style="color:var(--text-muted)">—</span>';
+        return d.skills.map(s => `<div class="r-skill-tag">${s}</div>`).join('');
+      }
+
+      /* ── Helper: build project HTML ───────────────────── */
+      function buildProj() {
+        if (!d.projectTitle && !d.projectDesc) return '<span style="color:var(--text-muted)">—</span>';
+        return `${d.projectTitle ? `<div class="r-item-title">${d.projectTitle}</div>` : ''}
+                ${d.projectDesc  ? `<div class="r-item-desc">${d.projectDesc}</div>` : ''}`;
+      }
+
+      /* ── Helper: build experience HTML ────────────────── */
+      function buildExp() {
+        if (!d.role && !d.company && !d.duration && !d.expDesc) return '<span style="color:var(--text-muted)">—</span>';
+        const title = [d.role, d.company].filter(Boolean).join(' — ');
+        return `${title     ? `<div class="r-item-title">${title}</div>` : ''}
+                ${d.duration ? `<div class="r-item-sub">${d.duration}</div>` : ''}
+                ${d.expDesc  ? `<div class="r-item-desc">${d.expDesc}</div>` : ''}`;
+      }
+
+      /* ── Populate Template 1 ─────────────────────────── */
+      document.getElementById('t1-edu').innerHTML    = buildEdu();
+      document.getElementById('t1-skills').innerHTML = buildSkillsT1();
+      document.getElementById('t1-proj').innerHTML   = buildProj();
+      document.getElementById('t1-exp').innerHTML    = buildExp();
+
+      /* ── Populate Template 2 ─────────────────────────── */
+      document.getElementById('t2-skills').innerHTML = buildSkillsT2();
+      document.getElementById('t2-edu').innerHTML    = buildEdu();
+      document.getElementById('t2-proj').innerHTML   = buildProj();
+      document.getElementById('t2-exp').innerHTML    = buildExp();
+
+      /* Show card & action bar */
+      resumeCard.style.display = '';
+      actionBar.style.display  = 'flex';
+
+      /* ── Template Switching ──────────────────────────── */
+      let currentTemplate = localStorage.getItem('resumeTemplate') || 'template-1';
+      applyTemplate(currentTemplate);
+
+      function applyTemplate(tpl) {
+        resumeCard.classList.remove('template-1', 'template-2');
+        resumeCard.classList.add(tpl);
+        currentTemplate = tpl;
+        localStorage.setItem('resumeTemplate', tpl);
+        document.getElementById('templateIndicator').textContent =
+          tpl === 'template-1' ? 'Template 1 — Single Column' : 'Template 2 — Sidebar';
+      }
+
+      document.getElementById('switchTemplateBtn').addEventListener('click', () => {
+        applyTemplate(currentTemplate === 'template-1' ? 'template-2' : 'template-1');
+      });
+    }
+  </script>
+</body>
+</html>
