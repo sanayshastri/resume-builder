@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResumeForge — Build Your Resume</title>
+
+<script>
+  if (localStorage.getItem('theme') !== 'light') {
+    localStorage.setItem('theme', 'dark');
+    document.documentElement.classList.add('dark');
+  }
+</script>
+
+  <style>
+    :root {
+      --bg:          rgb(233, 226, 218);
+      --bg-section:  #e7e7e7;
+      --text:        #111111;
+      --text-muted:  #555555;
+      --text-hover-light: black;
+      --border:      #dddddd;
+      --accent:      #2d6a4f;
+      --accent-hover:#1b4332;
+      --card-bg:     #ffffff;
+      --nav-bg:      #ffffff;
+      --footer-bg:   #f4f4f4;
+      --button-color: black;
+      --text2: white;
+      --button-hero: burlywood;
+      --button-hero-text: black;
+      --button-color-2: white;
+    }
+
+    html.dark {
+      --bg:          black;
+      --bg-section:  #232323;
+      --text:        #f0f0f0;
+      --text-muted:  #aaaaaa;
+      --border:      #2e2e2e;
+      --accent:      #52b788;
+      --accent-hover:#74c69d;
+      --card-bg:     #1a1a1a;
+      --nav-bg:      #111111;
+      --footer-bg:   #1a1a1a;
+      --text-hover-light: white;
+      --button-color: white;
+      --text2: black;
+      --button-hero: rgb(35, 30, 30);
+      --button-hero-text: white;
+      --button-color-2: white;
+    }
+
+    
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lucida Sans', 'Lucida Grande', Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    a { 
+      text-decoration: none; 
+      color: inherit; 
+    }
+
+    
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5% 5%;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-left: -70px;
+    }
+
+    .nav-logo {
+      font-family: Garamond, Georgia, serif;
+      font-size: 2.00rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      margin-left: 20px;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var( --text-muted);
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      margin-left: 20px;
+    }
+
+    .nav-links a:hover
+      {
+        color: var(--text);
+        border-bottom-color: var(--accent);
+      }
+
+    .nav-links a.active{
+      color: var(--text-muted);
+      margin-left: -51px;
+    }
+
+    a.active:hover {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      cursor: pointer;
+      background: none;
+      border: 2px solid var(--text-hover-light);
+      border-radius: 4px;
+      padding: 6px 14px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-family: inherit;
+      transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--button-color);
+      color: var(--text2);
+      border-color: var(--text-muted);
+    }
+
+    
+    .hero {
+      background: var(--bg);
+      padding: 110px 5% 100px;
+      text-align: center;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.88rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 22px;
+      font-family: 'Lucida Sans', Arial, sans-serif;
+    }
+
+    .hero h1 {
+      font-family: Garamond, Georgia, serif;
+      font-size: 7.5rem;
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;  
+      animation: hero1 1.5s ease-in-out;
+    }
+
+    @keyframes hero1 {
+      from{
+        transform: translateY(40px);
+        opacity: 0%;
+      }
+
+      to{
+        transform: translateY(0px);
+        opacity: 100%;
+      }
+      
+    }
+
+    .hero p {
+      font-size: 2.0rem;
+      color: var(--text-muted);
+      max-width: 1100px;
+      margin: 0 auto 38px;
+      animation: herop 1.5s ease-in-out;
+      font-weight: bolder;
+      font-family: sans-serif;
+      opacity: 100%;
+    }
+
+        @keyframes herop {
+      from{
+        transform: translateY(40px);
+        opacity: 0%;
+      }
+
+      to{
+        transform: translateY(0px);
+        opacity: 100%;
+      }
+    }
+
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--button-color-2);
+      padding: 13px 34px;
+      font-size: 1rem;
+      border-radius: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: 'Lucida Sans', Arial, sans-serif;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      transition: background-color 0.5s ease;
+      animation: herobutton 1.5s ease-in-out;
+      font-weight: bolder;
+    }
+
+        @keyframes herobutton  {
+      from{
+        transform: translateY(40px);
+        opacity: 0%;
+      }
+
+      to{
+        transform: translateY(0px);
+        opacity: 100%;
+      }
+    }
+
+    .btn-primary:hover {
+      background-color: var(--button-hero);
+      color: var(--button-hero-text);
+      border-color: var(--accent-hover);
+      font-weight: bolder;
+    }
+
+    .btn-primary:active {
+      transform: translateY(0px);
+    }
+
+
+    .features {
+      background: var(--bg-section);
+      padding: 80px 5%;
+    }
+
+    .features-label {
+      text-align: center;
+      font-size: 2.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--button-color);
+      display: inline-block;
+      margin-bottom: 48px;
+      margin-left: 470px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--button-color);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 960px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 4px solid var(--accent);
+      padding: 36px 32px;
+    }
+
+    .feature-number {
+      font-family: Garamond, Georgia, serif;
+      font-size: 4rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-family: Garamond, Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .features-label,
+   .feature-card {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+.features-label.visible,
+.feature-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+    
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 40px 5% 32px;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: Garamond, Georgia, serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .footer-logo span { color: var(--accent); }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 1.3rem;
+      letter-spacing: 0.07em;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: 0.3s ease-in-out;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+      text-decoration: underline;
+      font-weight: bolder;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--border);
+      letter-spacing: 0.05em;
+    }
+
+    footer {
+  opacity: 100%;
+  transform: translateY(30px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+footer.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+    @media (max-width: 768px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+      }
+
+      .hero {
+        padding: 72px 6% 64px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-links {
+        display: none;
+      }
+
+      .footer-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">Resume<span>Forge</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="2-builder.html" >Builder</a></li>
+      <li><a href="3-preview.html" >Preview</a></li>
+      <li><a href="4-templates.html">Templates</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle">Dark</button>
+    </div>
+  </nav>
+
+  <div>
+  <section class="hero">
+    <h1>Build Your Resume Easily</h1>
+    <br>
+    <br>
+    <br>
+    <br>
+    <p>A straightforward tool to create a clean, professional resume — right in your browser, no account needed.</p>
+    <br>
+    <br>
+    <br>
+    <br>
+
+    <a href="2-builder.html" class="btn-primary">Start Building</a>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="features">
+    <p class="features-label">What's inside</p>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <span class="feature-number">01</span>
+        <h3>Live Preview</h3>
+        <p>See your resume update in real time as you type. No page reloads, no guesswork — just instant feedback.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-number">02</span>
+        <h3>Minimal Templates</h3>
+        <p>Choose from clean, professionally designed layouts that let your content speak for itself.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-number">03</span>
+        <h3>Easy Editing</h3>
+        <p>Add, remove, and reorder sections with a simple interface. No design experience required.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Resume<span>Forge</span></div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="2-builder.html">Builder</a></li>
+        <li><a href="3-preview.html">Preview</a></li>
+        <li><a href="4-templates.html">Templates</a></li>
+      </ul>
+      <p class="footer-copy">&copy; 2026 ResumeForge — All rights reserved</p>
+    </div>
+  </footer>
+  </div>
+
+  <!-- ── Theme Toggle JS ────────────────────────────────── -->
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const body   = document.body;
+
+    // Apply saved preference on load
+    if (localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark');
+      toggle.textContent = 'Light';
+    }
+
+    toggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      toggle.textContent = isDark ? 'Light' : 'Dark';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    const animItems = document.querySelectorAll('.features-label, .feature-card');
+    const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+
+animItems.forEach(item => observer.observe(item));
+
+const footer = document.querySelector('footer');
+const footerObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      footer.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+
+footerObserver.observe(footer);
+  </script>
+
+</body>
+</html>
